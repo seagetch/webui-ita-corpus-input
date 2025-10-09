@@ -127,10 +127,11 @@ def batch_generate_aivis(selected_speaker_name, progress=gr.Progress()):
             # Step 1: Get audio query
             # Parameters for audio_query are sent as URL query parameters
             audio_query_params_for_url = {
-                "text": sentence,
+                "text": sentence["sentence"],
                 "speaker": style_id,
             }
             logger.info(f"batch_generate_aivis: Requesting audio_query for sentence {i+1}/{total_sentences} with speaker {style_id}")
+            logger.info(f"  {sentence["sentence"]}")
             audio_query_response = requests.post(f"{AIVIS_BASE_URL}/audio_query", params=audio_query_params_for_url) # Send params as URL query parameters
             logger.info(f"batch_generate_aivis: Received audio_query response status {audio_query_response.status_code}")
             audio_query_response.raise_for_status()
